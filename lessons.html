@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Lessons - LearnPython</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lessons-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .lessons-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .learning-path {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .sidebar {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .lesson-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .lesson-nav-item {
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: var(--text-color);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .lesson-nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .lesson-nav-item.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .lesson-content {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+            .lesson-title {
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        -webkit-background-clip: text; 
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        }
+
+        .concept-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .concept-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .concept-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-icon {
+            font-size: 1.5rem;
+            background: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .code-section {
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .code-header {
+            background: #0f172a;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-title {
+            font-family: 'Fira Code', monospace;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .code-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .code-btn {
+            background: #475569;
+            border: none;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .code-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            color: #e2e8f0;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .code-output {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Fira Code', monospace;
+            color: #94a3b8;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .learning-path {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+
+        /* Add animation for completion message */
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        .lesson-nav-item.completed {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-left: 3px solid #10b981;
+        }
+
+        .lesson-nav-item.completed.active {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+        }
+
+        .completion-check {
+            margin-left: auto;
+            font-size: 0.9rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Settings Bar -->
+    <div class="settings-bar">
+        <button id="themeToggle" class="theme-btn">🌙</button>
+        <button id="languageToggle" class="lang-btn">ع</button>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="python-logo">🐍</span>
+                LearnPython
+            </h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+                <a href="lessons.html" class="nav-link" data-en="Lessons" data-ar="الدروس">Lessons</a>
+                <a href="examples.html" class="nav-link" data-en="Examples" data-ar="الأمثلة">Examples</a>
+                <a href="quiz.html" class="nav-link" data-en="Quizzes" data-ar="الاختبارات">Quizzes</a>
+                <a href="compiler.html"><button class="nav-link compiler-btn" data-en="Compiler" data-ar="كومبايلر" >🐍 Compiler</button></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="lessons-hero">
+        <div class="container">
+            <h2 data-en="Python Learning Journey" data-ar="رحلة تعلم بايثون">Python Learning Journey</h2>
+            <p data-en="Start your programming journey from zero to hero" data-ar="ابدأ رحلتك في البرمجة من الصفر إلى الاحتراف">Start your programming journey from zero to hero</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="lessons-container">
+        <div class="learning-path">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3 style="margin-bottom: 1.5rem; text-align: center;" data-en="Learning Path" data-ar="مسار التعلم">Learning Path</h3>
+                <div class="lesson-nav">
+                    <button class="lesson-nav-item active" onclick="showLesson('variables')">
+                        <span>📝</span>
+                        <span data-en="Variables & Data Types" data-ar="المتغيرات والبيانات">Variables & Data Types</span>
+                    </button>
+                    <button class="lesson-nav-item" onclick="showLesson('operators')">
+                        <span>🔢</span>
+                        <span data-en="Operators" data-ar="العوامل والعمليات">Operators</span>
+                    </button>
+                    <button class="lesson-nav-item" onclick="showLesson('conditions')">
+                        <span>❓</span>
+                        <span data-en="Conditions & Decisions" data-ar="الشروط والقرارات">Conditions & Decisions</span>
+                    </button>
+                    <button class="lesson-nav-item" onclick="showLesson('loops')">
+                        <span>🔄</span>
+                        <span data-en="Loops & Iteration" data-ar="الحلقات والتكرار">Loops & Iteration</span>
+                    </button>
+                    <button class="lesson-nav-item" onclick="showLesson('functions')">
+                        <span>⚙️</span>
+                        <span data-en="Functions" data-ar="الدوال والوظائف">Functions</span>
+                    </button>
+                </div>
+
+                <!-- User Progress -->
+                <div class="user-progress" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="margin-bottom: 1rem;" data-en="Your Progress" data-ar="تقدمك">Your Progress</h4>
+                    <div class="progress-item">
+                        <span data-en="Completed Lessons:" data-ar="الدروس المكتملة:">Completed Lessons:</span>
+                        <span id="completedLessons">0/5</span>
+                    </div>
+                    <div class="progress-bar" style="height: 8px; background: #475569; border-radius: 4px; margin: 0.5rem 0; overflow: hidden;">
+                        <div class="progress-fill" style="height: 100%; background: var(--primary-color); width: 0%; transition: width 0.5s;"></div>
+                    </div>
+                </div>
+
+                <!-- Reset Progress Button -->
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <button onclick="resetProgress()" style="
+                        width: 100%;
+                        padding: 12px;
+                        background: #ef4444;
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-size: 14px;
+                        font-weight: 600;
+                        transition: all 0.3s;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                    ">
+                        <span>🔄</span>
+                        <span data-en="Reset Progress" data-ar="إعادة التعلم">Reset Progress</span>
+                    </button>
+                    
+                    <div style="
+                        margin-top: 8px;
+                        font-size: 12px;
+                        color: #94a3b8;
+                        text-align: center;
+                    ">
+                        <span data-en="Start over from beginning" data-ar="ابدأ من البداية">Start over from beginning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="lesson-content">
+                <!-- Variables Lesson -->
+                <section id="variables" class="lesson-section active">
+                    <div class="lesson-header">
+                        <h1 class="lesson-title" data-en="Variables & Data Types" data-ar="المتغيرات وأنواع البيانات">Variables & Data Types</h1>
+                        <p data-en="Learn how to store and manage data in Python" data-ar="تعلم كيفية تخزين البيانات والتعامل معها في بايثون">Learn how to store and manage data in Python</p>
+                    </div>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">💾</div>
+                                <h3 data-en="What are Variables?" data-ar="ما هي المتغيرات؟">What are Variables?</h3>
+                            </div>
+                            <p data-en="Variables are containers for storing data values. Think of them as boxes where you store different values." data-ar="المتغيرات هي أماكن في الذاكرة نستخدمها لتخزين البيانات. يمكنك تخيلها كصناديق تخزن فيها قيم مختلفة.">Variables are containers for storing data values. Think of them as boxes where you store different values.</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">variables.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Basic Variables Definition
+student_name = "Ahmed"
+age = 20
+height = 175.5
+is_student = True
+
+# Printing variables
+print("Student Information:")
+print("Name:", student_name)
+print("Age:", age)
+print("Height:", height)
+print("Is Student:", is_student)
+
+# Calculate age after 5 years
+age_after_5_years = age + 5
+print("Age after 5 years:", age_after_5_years)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🎯</div>
+                                <h3 data-en="Data Types" data-ar="أنواع البيانات">Data Types</h3>
+                            </div>
+                            <p data-en="Python supports several data types. Each type has its specific uses." data-ar="بايثون تدعم عدة أنواع من البيانات. كل نوع له استخداماته الخاصة.">Python supports several data types. Each type has its specific uses.</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">data_types.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Python Data Types
+text = "Hello World"          # str - string
+integer_number = 42           # int - integer  
+decimal_number = 3.14         # float - floating point
+boolean_value = True          # bool - boolean
+number_list = [1, 2, 3]      # list - list
+
+# Display type of each variable
+print("Text type:", type(text))
+print("Integer type:", type(integer_number))
+print("Float type:", type(decimal_number))
+print("Boolean type:", type(boolean_value))
+print("List type:", type(number_list))
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🔄</div>
+                                <h3 data-en="Type Conversion" data-ar="تحويل أنواع البيانات">Type Conversion</h3>
+                            </div>
+                            <p data-en="You can convert data from one type to another using conversion functions." data-ar="يمكنك تحويل البيانات من نوع إلى آخر باستخدام دوال التحويل.">You can convert data from one type to another using conversion functions.</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">conversion.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Data Type Conversion
+text_number = "123"
+integer_value = int(text_number)      # Convert string to integer
+float_value = float(text_number)      # Convert string to float
+
+print("Original text:", text_number, type(text_number))
+print("Converted to integer:", integer_value, type(integer_value))
+print("Converted to float:", float_value, type(float_value))
+
+# Convert from number to string
+price = 99.99
+price_text = str(price)
+print("Price as text:", price_text, type(price_text))
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="nav-btn" disabled>
+                            <span>←</span>
+                            <span data-en="Previous" data-ar="السابق">Previous</span>
+                        </button>
+                        <button class="nav-btn" onclick="showLesson('operators')">
+                            <span data-en="Next" data-ar="التالي">Next</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Operators Lesson -->
+                <section id="operators" class="lesson-section">
+                    <div class="lesson-header">
+                        <h1 class="lesson-title" data-en="Operators" data-ar="العوامل والعمليات">Operators</h1>
+                        <p data-en="Learn to perform operations on data" data-ar="تعلم إجراء العمليات على البيانات">Learn to perform operations on data</p>
+                    </div>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">➕</div>
+                                <h3 data-en="Arithmetic Operators" data-ar="العوامل الحسابية">Arithmetic Operators</h3>
+                            </div>
+                            <p data-en="Used to perform basic mathematical operations on numbers." data-ar="تستخدم لإجراء العمليات الرياضية الأساسية على الأرقام.">Used to perform basic mathematical operations on numbers.</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">arithmetic.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Arithmetic Operators
+a = 15
+b = 4
+
+print("a + b =", a + b)      # Addition
+print("a - b =", a - b)      # Subtraction
+print("a * b =", a * b)      # Multiplication
+print("a / b =", a / b)      # Division
+print("a // b =", a // b)    # Floor Division
+print("a % b =", a % b)      # Modulus
+print("a ** b =", a ** b)    # Exponentiation
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">⚖️</div>
+                                <h3 data-en="Comparison Operators" data-ar="عوامل المقارنة">Comparison Operators</h3>
+                            </div>
+                            <p data-en="Used to compare values and return boolean results (True or False)." data-ar="تستخدم لمقارنة القيم وإرجاع قيمة منطقية (True أو False).">Used to compare values and return boolean results (True or False).</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">comparison.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Comparison Operators
+x = 10
+y = 20
+
+print("x == y :", x == y)    # Equal
+print("x != y :", x != y)    # Not Equal
+print("x > y :", x > y)      # Greater Than
+print("x < y :", x < y)      # Less Than
+print("x >= y :", x >= y)    # Greater Than or Equal
+print("x <= y :", x <= y)    # Less Than or Equal
+
+# With strings
+name1 = "Ahmed"
+name2 = "Mohamed"
+print("Names are equal:", name1 == name2)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🔗</div>
+                                <h3 data-en="Logical Operators" data-ar="العوامل المنطقية">Logical Operators</h3>
+                            </div>
+                            <p data-en="Used to combine multiple boolean conditions." data-ar="تستخدم لدمج عدة شروط منطقية معاً.">Used to combine multiple boolean conditions.</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">logical.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Logical Operators
+age = 25
+has_license = True
+has_car = False
+
+print("Can drive:", age >= 18 and has_license)
+print("Needs car:", has_license and not has_car)
+print("Young or has license:", age < 30 or has_license)
+
+# Practical examples
+temperature = 28
+is_sunny = True
+
+print("Good time to go out:", temperature > 20 and temperature < 30 and is_sunny)
+print("Cold or rainy:", temperature < 15 or not is_sunny)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="nav-btn" onclick="showLesson('variables')">
+                            <span>←</span>
+                            <span data-en="Previous" data-ar="السابق">Previous</span>
+                        </button>
+                        <button class="nav-btn" onclick="showLesson('conditions')">
+                            <span data-en="Next" data-ar="التالي">Next</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Conditions Lesson -->
+                <section id="conditions" class="lesson-section">
+                    <div class="lesson-header">
+                        <h1 class="lesson-title" data-en="Conditions & Decisions" data-ar="الشروط والقرارات">Conditions & Decisions</h1>
+                        <p data-en="Make decisions in your code using conditional statements" data-ar="اتخذ القرارات في الكود الخاص بك باستخدام العبارات الشرطية">Make decisions in your code using conditional statements</p>
+                    </div>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🎯</div>
+                                <h3 data-en="If Statement" data-ar="شرط if">If Statement</h3>
+                            </div>
+                            <p data-en="Execute code only if a condition is True" data-ar="نفّذ الكود فقط إذا كان الشرط صحيحاً">Execute code only if a condition is True</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">if_statement.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Simple if statement
+age = 20
+
+if age >= 18:
+    print("You are an adult")
+    print("You can vote in elections")
+    print("You can get a driving license")
+
+print("This always prints")
+
+# Another example
+number = 15
+if number % 2 == 0:
+    print("The number is even")
+if number % 2 != 0:
+    print("The number is odd")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🔄</div>
+                                <h3 data-en="If-Else Statement" data-ar="شرط if-else">If-Else Statement</h3>
+                            </div>
+                            <p data-en="Execute different code for True and False conditions" data-ar="نفّذ كود مختلف للحالتين الصحيحة والخاطئة">Execute different code for True and False conditions</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">if_else.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# If-Else statement
+temperature = 25
+
+if temperature > 30:
+    print("The weather is hot")
+    print("Drink more water")
+else:
+    print("The weather is moderate")
+    print("Enjoy the weather")
+
+print("Daily activity")
+
+# Example with user input
+score = int(input("Enter your score: "))
+
+if score >= 50:
+    print("Congratulations! You passed")
+    print("Your score:", score)
+else:
+    print("You need to study more")
+    print("Your score:", score)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">📊</div>
+                                <h3 data-en="If-Elif-Else Statement" data-ar="شرط if-elif-else">If-Elif-Else Statement</h3>
+                            </div>
+                            <p data-en="Handle multiple conditions with elif" data-ar="تعامل مع شروط متعددة باستخدام elif">Handle multiple conditions with elif</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">if_elif_else.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# If-Elif-Else statement
+score = 85
+
+if score >= 90:
+    print("Grade: Excellent")
+    print("A")
+elif score >= 80:
+    print("Grade: Very Good")
+    print("B")
+elif score >= 70:
+    print("Grade: Good")
+    print("C")
+elif score >= 60:
+    print("Grade: Acceptable")
+    print("D")
+else:
+    print("Grade: Fail")
+    print("F")
+
+print("--- End of evaluation ---")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="nav-btn" onclick="showLesson('operators')">
+                            <span>←</span>
+                            <span data-en="Previous" data-ar="السابق">Previous</span>
+                        </button>
+                        <button class="nav-btn" onclick="showLesson('loops')">
+                            <span data-en="Next" data-ar="التالي">Next</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Loops Lesson -->
+                <section id="loops" class="lesson-section">
+                    <div class="lesson-header">
+                        <h1 class="lesson-title" data-en="Loops & Iteration" data-ar="الحلقات والتكرار">Loops & Iteration</h1>
+                        <p data-en="Repeat code efficiently using loops" data-ar="كرر الكود بكفاءة باستخدام الحلقات">Repeat code efficiently using loops</p>
+                    </div>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🔄</div>
+                                <h3 data-en="For Loop" data-ar="حلقة for">For Loop</h3>
+                            </div>
+                            <p data-en="Iterate over sequences like lists, strings, and ranges" data-ar="تكرار عبر المتتابعات مثل القوائم، النصوص، والنطاقات">Iterate over sequences like lists, strings, and ranges</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">for_loop.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# For loop with lists
+fruits = ["Apple", "Banana", "Orange", "Strawberry"]
+
+print("Fruits List:")
+for fruit in fruits:
+    print("- " + fruit)
+
+# With numbers
+numbers = [1, 2, 3, 4, 5]
+total_sum = 0
+
+for num in numbers:
+    total_sum += num
+    print("Add", num, "Total became", total_sum)
+
+print("Final total:", total_sum)
+
+# With range
+print("Numbers from 1 to 5:")
+for i in range(1, 6):
+    print("Number:", i)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">⏱️</div>
+                                <h3 data-en="While Loop" data-ar="حلقة while">While Loop</h3>
+                            </div>
+                            <p data-en="Repeat code while a condition is True" data-ar="كرر الكود طالما الشرط صحيح">Repeat code while a condition is True</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">while_loop.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Simple while loop
+counter = 1
+
+while counter <= 5:
+    print("Count:", counter)
+    counter += 1  # Increment counter
+
+print("Counting finished")
+
+# Practical example with user input
+password = ""
+attempts = 0
+
+while password != "1234" and attempts < 3:
+    password = input("Enter password: ")
+    attempts += 1
+    if password != "1234":
+        print("Wrong password! Attempts left:", 3 - attempts)
+
+if password == "1234":
+    print("Login successful!")
+else:
+    print("Too many failed attempts")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">⚡</div>
+                                <h3 data-en="Loop Control" data-ar="تحكم في الحلقات">Loop Control</h3>
+                            </div>
+                            <p data-en="Control loop execution with break, continue, and pass" data-ar="تحكم في تنفيذ الحلقات باستخدام break, continue, و pass">Control loop execution with break, continue, and pass</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">loop_control.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Using break
+print("Break example:")
+for i in range(10):
+    if i == 5:
+        break  # Exit the loop
+    print(i)
+
+print("---")
+
+# Using continue
+print("Continue example:")
+for i in range(5):
+    if i == 2:
+        continue  # Skip this iteration
+    print(i)
+
+print("---")
+
+# Using pass
+print("Pass example:")
+for i in range(3):
+    pass  # Do nothing (placeholder)
+
+# While loop with break
+print("While with break:")
+number = 0
+while number < 10:
+    number += 1
+    if number == 3:
+        continue  # Skip number 3
+    if number == 8:
+        break     # Exit at number 8
+    print(number)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="nav-btn" onclick="showLesson('conditions')">
+                            <span>←</span>
+                            <span data-en="Previous" data-ar="السابق">Previous</span>
+                        </button>
+                        <button class="nav-btn" onclick="showLesson('functions')">
+                            <span data-en="Next" data-ar="التالي">Next</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Functions Lesson -->
+                <section id="functions" class="lesson-section">
+                    <div class="lesson-header">
+                        <h1 class="lesson-title" data-en="Functions" data-ar="الدوال والوظائف">Functions</h1>
+                        <p data-en="Organize and reuse your code with functions" data-ar="نظم وأعد استخدام الكود الخاص بك باستخدام الدوال">Organize and reuse your code with functions</p>
+                    </div>
+
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">⚙️</div>
+                                <h3 data-en="Defining Functions" data-ar="تعريف الدوال">Defining Functions</h3>
+                            </div>
+                            <p data-en="Create reusable code blocks with functions" data-ar="أنشئ كتل كود قابلة لإعادة الاستخدام باستخدام الدوال">Create reusable code blocks with functions</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">functions.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Simple functions
+def greet():
+    print("Hello!")
+    print("Welcome to Python programming")
+
+def greet_name(name):
+    print("Hello", name)
+    print("Nice to meet you!")
+
+# Calling functions
+greet()
+greet_name("Ahmed")
+greet_name("Fatima")
+
+# Function with multiple parameters
+def introduce(name, age, city):
+    print("Name:", name)
+    print("Age:", age)
+    print("City:", city)
+
+introduce("Mohamed", 30, "Riyadh")
+
+# Function with default parameters
+def greet_person(name, message="Hello"):
+    print(message, name)
+
+greet_person("Ali")
+greet_person("Sara", "Hi")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">📤</div>
+                                <h3 data-en="Return Values" data-ar="قيم الإرجاع">Return Values</h3>
+                            </div>
+                            <p data-en="Functions can return results using the return statement" data-ar="الدوال يمكنها إرجاع نتائج باستخدام أمر return">Functions can return results using the return statement</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">return_values.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Functions with return values
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b
+
+def is_even(number):
+    return number % 2 == 0
+
+# Using return values
+result1 = add(5, 3)
+result2 = multiply(4, 7)
+result3 = is_even(10)
+
+print("5 + 3 =", result1)
+print("4 × 7 =", result2)
+print("10 is even:", result3)
+
+# Function with multiple return values
+def calculate(a, b):
+    sum_result = a + b
+    difference = a - b
+    product = a * b
+    quotient = a / b if b != 0 else "undefined"
+    return sum_result, difference, product, quotient
+
+s, d, p, q = calculate(20, 5)
+print("Sum:", s)
+print("Difference:", d)
+print("Product:", p)
+print("Quotient:", q)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="concept-card">
+                            <div class="concept-header">
+                                <div class="concept-icon">🏗️</div>
+                                <h3 data-en="Practical Example" data-ar="مثال عملي">Practical Example</h3>
+                            </div>
+                            <p data-en="Complete program using all concepts learned" data-ar="برنامج كامل باستخدام كل المفاهيم التي تعلمتها">Complete program using all concepts learned</p>
+                            
+                            <div class="code-section">
+                                <div class="code-header">
+                                    <span class="code-title">complete_program.py</span>
+                                    <div class="code-actions">
+                                        <button class="code-btn" onclick="copyCode(this)">📋 Copy</button>
+                                        <button class="code-btn" onclick="runCode(this)">▶ Run</button>
+                                    </div>
+                                </div>
+                                <div class="code-content">
+# Complete program using all concepts
+def calculate_grade(score):
+    if score >= 90:
+        return "Excellent", "A"
+    elif score >= 80:
+        return "Very Good", "B"
+    elif score >= 70:
+        return "Good", "C"
+    elif score >= 60:
+        return "Acceptable", "D"
+    else:
+        return "Fail", "F"
+
+def get_student_info():
+    name = input("Enter student name: ")
+    score = int(input("Enter student score: "))
+    return name, score
+
+def display_result(name, score, grade, letter):
+    print("\n" + "="*30)
+    print("Student Name:", name)
+    print("Score:", score)
+    print("Grade:", grade)
+    print("Letter Grade:", letter)
+    print("="*30)
+
+# Main program
+def main():
+    print("Student Grading System")
+    print("-" * 30)
+    
+    students = []
+    
+    for i in range(3):
+        print(f"\nStudent {i+1}:")
+        name, score = get_student_info()
+        grade, letter = calculate_grade(score)
+        students.append((name, score, grade, letter))
+    
+    print("\n" + "="*40)
+    print("Final Results:")
+    print("="*40)
+    
+    for name, score, grade, letter in students:
+        display_result(name, score, grade, letter)
+
+# Run the program
+main()
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="nav-btn" onclick="showLesson('loops')">
+                            <span>←</span>
+                            <span data-en="Previous" data-ar="السابق">Previous</span>
+                        </button>
+                        <button class="nav-btn" onclick="completeCourse()">
+                            <span data-en="Complete Course" data-ar="إنهاء الكورس">Complete Course</span>
+                            <span>🎓</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Lesson management
+        function showLesson(lessonId) {
+            console.log('Scrolling to:', lessonId);
+            
+            const targetSection = document.getElementById(lessonId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                markLessonVisited(lessonId);
+                updateSidebarActiveState(lessonId);
+                updateOverallProgress();
+            }
+        }
+
+        function updateSidebarActiveState(lessonId) {
+            document.querySelectorAll('.lesson-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const buttons = document.querySelectorAll('.lesson-nav-item');
+            buttons.forEach(button => {
+                if (button.getAttribute('onclick').includes(lessonId)) {
+                    button.classList.add('active');
+                }
+            });
+        }
+
+        function setupNavigationButtons() {
+            const lessons = ['variables', 'operators', 'conditions', 'loops', 'functions'];
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const currentSection = getCurrentVisibleSection();
+                    const currentIndex = lessons.indexOf(currentSection);
+                    
+                    if (this.textContent.includes('Next') && currentIndex < lessons.length - 1) {
+                        showLesson(lessons[currentIndex + 1]);
+                    } else if (this.textContent.includes('Previous') && currentIndex > 0) {
+                        showLesson(lessons[currentIndex - 1]);
+                    }
+                });
+            });
+        }
+
+        function getCurrentVisibleSection() {
+            const lessons = ['variables', 'operators', 'conditions', 'loops', 'functions'];
+            const scrollPosition = window.scrollY + 100;
+            
+            for (let lesson of lessons) {
+                const section = document.getElementById(lesson);
+                if (section) {
+                    const sectionTop = section.offsetTop;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                        return lesson;
+                    }
+                }
+            }
+            
+            return 'variables';
+        }
+
+        function updateActiveOnScroll() {
+            const currentSection = getCurrentVisibleSection();
+            updateSidebarActiveState(currentSection);
+            updateProgress(currentSection);
+        }
+
+        function updateProgress(currentLesson) {
+            const lessons = ['variables', 'operators', 'conditions', 'loops', 'functions'];
+            const currentIndex = lessons.indexOf(currentLesson);
+            const progress = ((currentIndex + 1) / lessons.length) * 100;
+            
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                progressFill.style.width = `${progress}%`;
+            }
+            
+            const completedLessons = document.getElementById('completedLessons');
+            if (completedLessons) {
+                completedLessons.textContent = `${currentIndex + 1}/${lessons.length}`;
+            }
+        }
+
+        function copyCode(button) {
+            const codeContent = button.closest('.code-section').querySelector('.code-content').textContent;
+            navigator.clipboard.writeText(codeContent).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        function runCode(button) {
+            const codeContent = button.closest('.code-section').querySelector('.code-content').textContent;
+            const conceptCard = button.closest('.concept-card');
+            
+            let outputArea = conceptCard.querySelector('.code-output');
+            if (!outputArea) {
+                outputArea = document.createElement('div');
+                outputArea.className = 'code-output';
+                conceptCard.appendChild(outputArea);
+            }
+            
+            outputArea.innerHTML = '⚡ Running...';
+            const originalText = button.textContent;
+            button.textContent = '⏳ Running...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                const output = simulatePythonExecution(codeContent);
+                outputArea.innerHTML = `<strong>Output:</strong>\n${output}`;
+                button.textContent = '✅ Executed';
+                button.disabled = false;
+                
+                const lessonSection = button.closest('.lesson-section');
+                if (lessonSection) {
+                    const lessonId = lessonSection.id;
+                    setTimeout(() => checkLessonCompletion(lessonId), 500);
+                }
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            }, 1000);
+        }
+
+        function simulatePythonExecution(code) {
+            let output = '';
+            const lines = code.split('\n');
+            
+            for (let line of lines) {
+                if (line.includes('print(')) {
+                    const content = line.match(/print\(([^)]+)\)/);
+                    if (content) {
+                        let printed = content[1].replace(/['"]/g, '');
+                        try {
+                            if (printed.match(/[\d+\-*/\s().]+/) && !printed.includes('type(')) {
+                                printed = eval(printed);
+                            }
+                        } catch (e) {}
+                        output += printed + '\n';
+                    }
+                }
+            }
+            
+            return output || '✅ Execution completed successfully';
+        }
+
+        function completeCourse() {
+            if (confirm('Congratulations! You have completed all lessons. 🎉')) {
+                showLesson('variables');
+            }
+        }
+
+        // Theme and Language Management
+        function initializeApp() {
+            const savedTheme = localStorage.getItem('theme') || 'dark-mode';
+            document.body.className = savedTheme;
+            updateThemeButton(savedTheme);
+            
+            const savedLanguage = localStorage.getItem('language') || 'en';
+            applyLanguage(savedLanguage);
+            updateLanguageButton(savedLanguage);
+            
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.body.className;
+            const newTheme = currentTheme === 'dark-mode' ? 'light-mode' : 'dark-mode';
+            
+            document.body.className = newTheme;
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        }
+
+        function updateThemeButton(theme) {
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) {
+                themeBtn.textContent = theme === 'dark-mode' ? '🌙' : '☀️';
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'en';
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            
+            applyLanguage(newLang);
+            localStorage.setItem('language', newLang);
+            updateLanguageButton(newLang);
+        }
+
+        function applyLanguage(language) {
+            document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = language;
+            
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (element.closest('.code-section') || element.closest('.code-content')) {
+                    return;
+                }
+                
+                const englishText = element.getAttribute('data-en');
+                const arabicText = element.getAttribute('data-ar') || englishText;
+                
+                if (language === 'ar') {
+                    element.textContent = arabicText;
+                } else {
+                    element.textContent = englishText;
+                }
+            });
+        }
+
+        function updateLanguageButton(language) {
+            const langBtn = document.getElementById('languageToggle');
+            if (langBtn) {
+                langBtn.textContent = language === 'en' ? 'ع' : 'En';
+            }
+        }
+
+        // Progress Tracking System
+        let visitedLessons = new Set();
+        let completedLessons = new Set();
+
+        function markLessonVisited(lessonId) {
+            if (!visitedLessons.has(lessonId)) {
+                visitedLessons.add(lessonId);
+                localStorage.setItem('visitedLessons', JSON.stringify([...visitedLessons]));
+                updateMainPageProgress();
+            }
+            
+            setTimeout(() => {
+                if (!completedLessons.has(lessonId)) {
+                    checkLessonCompletion(lessonId);
+                }
+            }, 1000);
+        }
+
+        function markLessonCompleted(lessonId) {
+            if (!completedLessons.has(lessonId)) {
+                completedLessons.add(lessonId);
+                localStorage.setItem('completedLessons', JSON.stringify([...completedLessons]));
+                
+                updateLessonCompletionUI(lessonId);
+                updateOverallProgress();
+                updateMainPageProgress();
+                
+                showCompletionMessage(lessonId);
+            }
+        }
+
+        function showCompletionMessage(lessonId) {
+            const lessonNames = {
+                'variables': 'Variables & Data Types',
+                'operators': 'Operators', 
+                'conditions': 'Conditions & Decisions',
+                'loops': 'Loops & Iteration',
+                'functions': 'Functions'
+            };
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.5s ease-out;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>🎉</span>
+                    <div>
+                        <strong>Lesson Completed!</strong><br>
+                        ${lessonNames[lessonId]}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease-in';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        function checkLessonCompletion(lessonId) {
+            const lessonSection = document.getElementById(lessonId);
+            if (!lessonSection) return false;
+            
+            const codeExamples = lessonSection.querySelectorAll('.code-section');
+            let completedExamples = 0;
+            
+            codeExamples.forEach((example) => {
+                const runBtn = example.querySelector('.code-btn:nth-child(2)');
+                const outputArea = example.querySelector('.code-output');
+                
+                const hasOutput = outputArea && outputArea.textContent.length > 10;
+                const hasInteracted = runBtn && (runBtn.textContent.includes('✅') || runBtn.textContent.includes('Executed'));
+                
+                if (hasOutput || hasInteracted) {
+                    completedExamples++;
+                }
+            });
+            
+            const totalExamples = codeExamples.length;
+            const requiredExamples = Math.max(1, Math.floor(totalExamples * 0.6));
+            
+            if (completedExamples >= requiredExamples) {
+                if (!completedLessons.has(lessonId)) {
+                    markLessonCompleted(lessonId);
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        function updateMainPageProgress() {
+            const totalLessons = 5;
+            const completedCount = completedLessons.size;
+            const visitedCount = visitedLessons.size;
+            const completionPercentage = Math.round((completedCount / totalLessons) * 100);
+            
+            localStorage.setItem('courseProgress', JSON.stringify({
+                completed: completedCount,
+                total: totalLessons,
+                percentage: completionPercentage,
+                visited: visitedCount
+            }));
+        }
+
+        function updateOverallProgress() {
+            const totalLessons = 5;
+            const completedCount = completedLessons.size;
+            const visitedCount = visitedLessons.size;
+            const completionPercentage = Math.round((completedCount / totalLessons) * 100);
+            
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                progressFill.style.width = `${completionPercentage}%`;
+            }
+            
+            const completedLessonsElement = document.getElementById('completedLessons');
+            if (completedLessonsElement) {
+                completedLessonsElement.textContent = `${completedCount}/${totalLessons}`;
+            }
+            
+            updateMainPageProgress();
+        }
+
+        function updateLessonCompletionUI(lessonId) {
+            const buttons = document.querySelectorAll('.lesson-nav-item');
+            buttons.forEach(button => {
+                if (button.getAttribute('onclick').includes(lessonId)) {
+                    button.classList.add('completed');
+                    
+                    if (!button.querySelector('.completion-check')) {
+                        const checkmark = document.createElement('span');
+                        checkmark.className = 'completion-check';
+                        checkmark.innerHTML = ' ✅';
+                        button.appendChild(checkmark);
+                    }
+                }
+            });
+        }
+
+        function loadProgress() {
+            const savedVisited = localStorage.getItem('visitedLessons');
+            const savedCompleted = localStorage.getItem('completedLessons');
+            
+            if (savedVisited) {
+                visitedLessons = new Set(JSON.parse(savedVisited));
+            }
+            
+            if (savedCompleted) {
+                completedLessons = new Set(JSON.parse(savedCompleted));
+                
+                completedLessons.forEach(lessonId => {
+                    updateLessonCompletionUI(lessonId);
+                });
+            }
+            
+            updateOverallProgress();
+        }
+
+        function startAutoProgressTracker() {
+            setInterval(() => {
+                const currentLesson = getCurrentVisibleSection();
+                if (currentLesson && !completedLessons.has(currentLesson)) {
+                    checkLessonCompletion(currentLesson);
+                }
+            }, 3000);
+            
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    const currentLesson = getCurrentVisibleSection();
+                    if (currentLesson) {
+                        checkLessonCompletion(currentLesson);
+                    }
+                }, 1000);
+            });
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This will clear all your completed lessons.')) {
+                visitedLessons.clear();
+                completedLessons.clear();
+                
+                localStorage.removeItem('visitedLessons');
+                localStorage.removeItem('completedLessons');
+                localStorage.removeItem('courseProgress');
+                
+                document.querySelectorAll('.lesson-nav-item').forEach(button => {
+                    button.classList.remove('completed');
+                    button.classList.remove('active');
+                    
+                    const checkmark = button.querySelector('.completion-check');
+                    if (checkmark) {
+                        checkmark.remove();
+                    }
+                });
+                
+                document.querySelectorAll('.code-btn').forEach(button => {
+                    if (button.textContent.includes('📋')) {
+                        button.textContent = '📋 Copy';
+                    } else {
+                        button.textContent = '▶ Run';
+                    }
+                    button.disabled = false;
+                });
+                
+                document.querySelectorAll('.code-output').forEach(output => {
+                    output.remove();
+                });
+                
+                const progressFill = document.querySelector('.progress-fill');
+                if (progressFill) {
+                    progressFill.style.width = '0%';
+                }
+                
+                const completedLessonsElement = document.getElementById('completedLessons');
+                if (completedLessonsElement) {
+                    completedLessonsElement.textContent = '0/5';
+                }
+                
+                updateMainPageProgress();
+                showLesson('variables');
+                document.querySelector('.lesson-nav-item').classList.add('active');
+                
+                alert('✅ Progress reset successfully! You can start over.');
+            }
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            setupNavigationButtons();
+            loadProgress();
+            
+            window.addEventListener('scroll', updateActiveOnScroll);
+            updateActiveOnScroll();
+            initializeApp();
+            
+            startAutoProgressTracker();
+            
+            setTimeout(() => {
+                const lessons = ['variables', 'operators', 'conditions', 'loops', 'functions'];
+                lessons.forEach(lesson => {
+                    if (!completedLessons.has(lesson)) {
+                        checkLessonCompletion(lesson);
+                    }
+                });
+            }, 2000);
+        });
+        
+    </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Examples - LearnPython</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .examples-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .examples-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .examples-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: var(--surface-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .search-box {
+            background: var(--surface-color);
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            color: var(--text-color);
+            width: 250px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .example-card {
+            background: var(--surface-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .example-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .example-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .example-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .difficulty-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: #10b981;
+            color: white;
+        }
+
+        .difficulty-medium {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .difficulty-hard {
+            background: #ef4444;
+            color: white;
+        }
+
+        .example-content {
+            padding: 0;
+        }
+
+        .code-container {
+            background: #1e293b;
+            border-radius: 0 0 15px 15px;
+            overflow: hidden;
+        }
+
+        .code-toolbar {
+            background: #0f172a;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-filename {
+            font-family: 'Fira Code', monospace;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .code-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            background: #475569;
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .code-display {
+            padding: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            color: #e2e8f0;
+            line-height: 1.6;
+            overflow-x: auto;
+            background: #1e293b;
+        }
+
+        .code-output {
+            background: #0f172a;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #334155;
+            font-family: 'Fira Code', monospace;
+            color: #94a3b8;
+            display: none;
+        }
+
+        .output-show {
+            display: block;
+        }
+
+        .examples-stats {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .example-card.completed {
+            border-left: 4px solid #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .completion-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .reset-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .examples-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+        }
+
+
+        
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Settings Bar -->
+    <div class="settings-bar">
+        <button id="themeToggle" class="theme-btn">🌙</button>
+        <button id="languageToggle" class="lang-btn">ع</button>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="python-logo">🐍</span>
+                LearnPython
+            </h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+                <a href="lessons.html" class="nav-link" data-en="Lessons" data-ar="الدروس">Lessons</a>
+                <a href="examples.html" class="nav-link active" data-en="Examples" data-ar="الأمثلة">Examples</a>
+                <a href="quiz.html" class="nav-link" data-en="Quizzes" data-ar="الاختبارات">Quizzes</a>
+                <a href="compiler.html" ><button class="nav-link compiler-btn" data-en="Compiler" data-ar="كومبايلر" >🐍 Compiler</button></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="examples-hero">
+        <div class="container">
+            <h2 data-en="Practical Python Examples" data-ar="أمثلة بايثون عملية">Practical Python Examples</h2>
+            <p data-en="Learn from real, runnable code examples" data-ar="تعلم من خلال أمثلة حقيقية قابلة للتشغيل">Learn from real, runnable code examples</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="examples-container">
+        <!-- Controls -->
+        <div class="examples-controls">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-category="all" data-en="All" data-ar="الكل">All</button>
+                <button class="filter-tab" data-category="variables" data-en="Variables" data-ar="المتغيرات">Variables</button>
+                <button class="filter-tab" data-category="operators" data-en="Operators" data-ar="العوامل">Operators</button>
+                <button class="filter-tab" data-category="conditions" data-en="Conditions" data-ar="الشروط">Conditions</button>
+                <button class="filter-tab" data-category="loops" data-en="Loops" data-ar="الحلقات">Loops</button>
+                <button class="filter-tab" data-category="functions" data-en="Functions" data-ar="الدوال">Functions</button>
+                <button class="filter-tab" data-category="projects" data-en="Projects" data-ar="مشاريع">Projects</button>
+            </div>
+            
+            <input type="text" class="search-box" placeholder="🔍 Search examples..." id="searchExamples" data-en-placeholder="🔍 Search examples..." data-ar-placeholder="🔍 ابحث في الأمثلة...">
+        </div>
+
+        <!-- Examples Grid -->
+        <div class="examples-grid" id="examplesGrid">
+            <!-- Example: Variables -->
+            <div class="example-card" data-category="variables" data-difficulty="easy" id="example1">
+                <div class="example-header">
+                    <div class="example-title">
+                        <span>💾</span>
+                        <span data-en="Basic Variables" data-ar="المتغيرات الأساسية">Basic Variables</span>
+                    </div>
+                    <div class="example-meta">
+                        <span class="difficulty-badge difficulty-easy" data-en="Easy" data-ar="سهل">Easy</span>
+                        <span>⏱️ 5 min</span>
+                    </div>
+                </div>
+                
+                <div class="example-content">
+                    <div class="code-container">
+                        <div class="code-toolbar">
+                            <span class="code-filename">basic_variables.py</span>
+                            <div class="code-actions">
+                                <button class="action-btn" onclick="copyExample(this)">
+                                    <span>📋</span>
+                                    <span data-en="Copy" data-ar="نسخ">Copy</span>
+                                </button>
+                                <button class="action-btn" onclick="runExample(this)">
+                                    <span>▶</span>
+                                    <span data-en="Run" data-ar="تشغيل">Run</span>
+                                </button>
+                                <button class="action-btn" onclick="explainExample(this, 'variables')">
+                                    <span>💡</span>
+                                    <span data-en="Explain" data-ar="شرح">Explain</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-display">
+name = "John"
+age = 25
+height = 175.5
+is_student = True
+
+print("Student Information:")
+print("Name:", name)
+print("Age:", age)
+print("Height:", height)
+print("Is Student:", is_student)
+
+age_after_5_years = age + 5
+print("Age after 5 years:", age_after_5_years)
+                        </div>
+                        
+                        <div class="code-output" id="output1">
+                            <!-- Output will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example: Calculator -->
+            <div class="example-card" data-category="operators" data-difficulty="easy" id="example2">
+                <div class="example-header">
+                    <div class="example-title">
+                        <span>🧮</span>
+                        <span data-en="Simple Calculator" data-ar="آلة حاسبة بسيطة">Simple Calculator</span>
+                    </div>
+                    <div class="example-meta">
+                        <span class="difficulty-badge difficulty-easy" data-en="Easy" data-ar="سهل">Easy</span>
+                        <span>⏱️ 7 min</span>
+                    </div>
+                </div>
+                
+                <div class="example-content">
+                    <div class="code-container">
+                        <div class="code-toolbar">
+                            <span class="code-filename">calculator.py</span>
+                            <div class="code-actions">
+                                <button class="action-btn" onclick="copyExample(this)">
+                                    <span>📋</span>
+                                    <span data-en="Copy" data-ar="نسخ">Copy</span>
+                                </button>
+                                <button class="action-btn" onclick="runExample(this)">
+                                    <span>▶</span>
+                                    <span data-en="Run" data-ar="تشغيل">Run</span>
+                                </button>
+                                <button class="action-btn" onclick="explainExample(this, 'operators')">
+                                    <span>💡</span>
+                                    <span data-en="Explain" data-ar="شرح">Explain</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-display">
+print("Welcome to the Calculator!")
+
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+addition = num1 + num2
+subtraction = num1 - num2
+multiplication = num1 * num2
+division = num1 / num2 if num2 != 0 else "undefined"
+
+print("Calculation Results:")
+print(f"{num1} + {num2} = {addition}")
+print(f"{num1} - {num2} = {subtraction}")
+print(f"{num1} × {num2} = {multiplication}")
+print(f"{num1} ÷ {num2} = {division}")
+                        </div>
+                        
+                        <div class="code-output" id="output2">
+                            <!-- Output will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example: Grading System -->
+            <div class="example-card" data-category="conditions" data-difficulty="medium" id="example3">
+                <div class="example-header">
+                    <div class="example-title">
+                        <span>🎯</span>
+                        <span data-en="Grading System" data-ar="نظام التقديرات">Grading System</span>
+                    </div>
+                    <div class="example-meta">
+                        <span class="difficulty-badge difficulty-medium" data-en="Medium" data-ar="متوسط">Medium</span>
+                        <span>⏱️ 10 min</span>
+                    </div>
+                </div>
+                
+                <div class="example-content">
+                    <div class="code-container">
+                        <div class="code-toolbar">
+                            <span class="code-filename">grading_system.py</span>
+                            <div class="code-actions">
+                                <button class="action-btn" onclick="copyExample(this)">
+                                    <span>📋</span>
+                                    <span data-en="Copy" data-ar="نسخ">Copy</span>
+                                </button>
+                                <button class="action-btn" onclick="runExample(this)">
+                                    <span>▶</span>
+                                    <span data-en="Run" data-ar="تشغيل">Run</span>
+                                </button>
+                                <button class="action-btn" onclick="explainExample(this, 'conditions')">
+                                    <span>💡</span>
+                                    <span data-en="Explain" data-ar="شرح">Explain</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-display">
+def calculate_grade(score):
+    if score >= 90:
+        return "Excellent", "A"
+    elif score >= 80:
+        return "Very Good", "B"
+    elif score >= 70:
+        return "Good", "C"
+    elif score >= 60:
+        return "Acceptable", "D"
+    else:
+        return "Fail", "F"
+
+print("Student Grading System")
+score = float(input("Enter student score: "))
+
+grade, letter = calculate_grade(score)
+
+print(f"Student Result:")
+print(f"Score: {score}")
+print(f"Grade: {grade}")
+print(f"Letter: {letter}")
+
+if grade == "Excellent":
+    print("Congratulations! Excellent performance")
+elif grade == "Fail":
+    print("Don't give up, try again!")
+else:
+    print("Well done, keep progressing!")
+                        </div>
+                        
+                        <div class="code-output" id="output3">
+                            <!-- Output will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example: Multiplication Table -->
+            <div class="example-card" data-category="loops" data-difficulty="medium" id="example4">
+                <div class="example-header">
+                    <div class="example-title">
+                        <span>🔢</span>
+                        <span data-en="Multiplication Table" data-ar="جدول الضرب">Multiplication Table</span>
+                    </div>
+                    <div class="example-meta">
+                        <span class="difficulty-badge difficulty-medium" data-en="Medium" data-ar="متوسط">Medium</span>
+                        <span>⏱️ 8 min</span>
+                    </div>
+                </div>
+                
+                <div class="example-content">
+                    <div class="code-container">
+                        <div class="code-toolbar">
+                            <span class="code-filename">multiplication_table.py</span>
+                            <div class="code-actions">
+                                <button class="action-btn" onclick="copyExample(this)">
+                                    <span>📋</span>
+                                    <span data-en="Copy" data-ar="نسخ">Copy</span>
+                                </button>
+                                <button class="action-btn" onclick="runExample(this)">
+                                    <span>▶</span>
+                                    <span data-en="Run" data-ar="تشغيل">Run</span>
+                                </button>
+                                <button class="action-btn" onclick="explainExample(this, 'loops')">
+                                    <span>💡</span>
+                                    <span data-en="Explain" data-ar="شرح">Explain</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-display">
+def print_multiplication_table(number):
+    print(f"Multiplication Table of {number}")
+    print("-" * 30)
+    
+    for i in range(1, 13):
+        result = number * i
+        print(f"{number} × {i} = {result}")
+
+print("Multiplication Table Generator")
+print("1. Print table for specific number")
+print("2. Print tables from 1 to 5")
+
+choice = input("Choose option (1 or 2): ")
+
+if choice == "1":
+    number = int(input("Enter number: "))
+    print_multiplication_table(number)
+    
+elif choice == "2":
+    for num in range(1, 6):
+        print_multiplication_table(num)
+        print()
+        
+else:
+    print("Invalid choice!")
+                        </div>
+                        
+                        <div class="code-output" id="output4">
+                            <!-- Output will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example: Math Library -->
+            <div class="example-card" data-category="functions" data-difficulty="medium" id="example5">
+                <div class="example-header">
+                    <div class="example-title">
+                        <span>⚙️</span>
+                        <span data-en="Math Functions Library" data-ar="مكتبة الدوال الرياضية">Math Functions Library</span>
+                    </div>
+                    <div class="example-meta">
+                        <span class="difficulty-badge difficulty-medium" data-en="Medium" data-ar="متوسط">Medium</span>
+                        <span>⏱️ 12 min</span>
+                    </div>
+                </div>
+                
+                <div class="example-content">
+                    <div class="code-container">
+                        <div class="code-toolbar">
+                            <span class="code-filename">math_library.py</span>
+                            <div class="code-actions">
+                                <button class="action-btn" onclick="copyExample(this)">
+                                    <span>📋</span>
+                                    <span data-en="Copy" data-ar="نسخ">Copy</span>
+                                </button>
+                                <button class="action-btn" onclick="runExample(this)">
+                                    <span>▶</span>
+                                    <span data-en="Run" data-ar="تشغيل">Run</span>
+                                </button>
+                                <button class="action-btn" onclick="explainExample(this, 'functions')">
+                                    <span>💡</span>
+                                    <span data-en="Explain" data-ar="شرح">Explain</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-display">
+def calculate_area(shape, *dimensions):
+    if shape == "square":
+        length = dimensions[0]
+        return length ** 2
+    elif shape == "rectangle":
+        length, width = dimensions
+        return length * width
+    elif shape == "circle":
+        radius = dimensions[0]
+        return 3.14159 * radius ** 2
+    elif shape == "triangle":
+        base, height = dimensions
+        return 0.5 * base * height
+    else:
+        return "Unknown shape"
+
+def calculate_perimeter(shape, *dimensions):
+    if shape == "square":
+        length = dimensions[0]
+        return 4 * length
+    elif shape == "rectangle":
+        length, width = dimensions
+        return 2 * (length + width)
+    elif shape == "circle":
+        radius = dimensions[0]
+        return 2 * 3.14159 * radius
+    else:
+        return "Unknown shape"
+
+print("Geometry Calculations Library")
+print("Area of square (side 5):", calculate_area("square", 5))
+print("Area of rectangle (6x4):", calculate_area("rectangle", 6, 4))
+print("Area of circle (radius 3):", round(calculate_area("circle", 3), 2))
+print("Perimeter of square (side 5):", calculate_perimeter("square", 5))
+                        </div>
+                        
+                        <div class="code-output" id="output5">
+                            <!-- Output will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example: Number Guessing Game -->
+            <div class="example-card" data-category="projects" data-difficulty="hard" id="example6">
+                <div class="example-header">
+                    <div class="example-title">
+                        <span>🎮</span>
+                        <span data-en="Number Guessing Game" data-ar="لعبة تخمين الرقم">Number Guessing Game</span>
+                    </div>
+                    <div class="example-meta">
+                        <span class="difficulty-badge difficulty-hard" data-en="Advanced" data-ar="متقدم">Advanced</span>
+                        <span>⏱️ 15 min</span>
+                    </div>
+                </div>
+                
+                <div class="example-content">
+                    <div class="code-container">
+                        <div class="code-toolbar">
+                            <span class="code-filename">number_guessing_game.py</span>
+                            <div class="code-actions">
+                                <button class="action-btn" onclick="copyExample(this)">
+                                    <span>📋</span>
+                                    <span data-en="Copy" data-ar="نسخ">Copy</span>
+                                </button>
+                                <button class="action-btn" onclick="runExample(this)">
+                                    <span>▶</span>
+                                    <span data-en="Run" data-ar="تشغيل">Run</span>
+                                </button>
+                                <button class="action-btn" onclick="explainExample(this, 'projects')">
+                                    <span>💡</span>
+                                    <span data-en="Explain" data-ar="شرح">Explain</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-display">
+import random
+
+def number_guessing_game():
+    secret_number = random.randint(1, 100)
+    attempts = 0
+    max_attempts = 7
+    
+    print("Number Guessing Game!")
+    print(f"Guess the number between 1 and 100")
+    print(f"You have {max_attempts} attempts")
+    
+    while attempts < max_attempts:
+        try:
+            guess = int(input(f"Attempt {attempts + 1}: Enter your guess: "))
+            attempts += 1
+            
+            if guess < secret_number:
+                print("The number is higher!")
+            elif guess > secret_number:
+                print("The number is lower!")
+            else:
+                print(f"Congratulations! You guessed {secret_number} in {attempts} attempts")
+                break
+            
+            remaining_attempts = max_attempts - attempts
+            if remaining_attempts > 0:
+                print(f"Attempts remaining: {remaining_attempts}")
+                
+        except ValueError:
+            print("Please enter a valid number!")
+    
+    else:
+        print(f"Game over! The number was: {secret_number}")
+
+number_guessing_game()
+                        </div>
+                        
+                        <div class="code-output" id="output6">
+                            <!-- Output will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="examples-stats">
+            <h3 data-en="Your Learning Statistics" data-ar="إحصائيات تعلمك">Your Learning Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalExamples">6</div>
+                    <div data-en="Total Examples" data-ar="إجمالي الأمثلة">Total Examples</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedExamples">0</div>
+                    <div data-en="Completed Examples" data-ar="أمثلة مكتملة">Completed Examples</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="successRate">0%</div>
+                    <div data-en="Success Rate" data-ar="معدل النجاح">Success Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="timeSpent">0</div>
+                    <div data-en="Minutes Learned" data-ar="دقائق تعلم">Minutes Learned</div>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetProgress()" data-en="Reset Progress" data-ar="إعادة التعلم">Reset Progress</button>
+        </div>
+    </main>
+
+    <script>
+        // نظام التتبع المحسن
+        let completedExamples = new Set();
+        let sessionStartTime = null;
+        let totalTimeSpent = 0;
+        let timeTrackingInterval = null;
+
+        // بدء تتبع الوقت
+        function startTimeTracking() {
+            if (!sessionStartTime) {
+                sessionStartTime = Date.now();
+                timeTrackingInterval = setInterval(updateTimeSpent, 60000);
+            }
+        }
+
+        // إيقاف تتبع الوقت
+        function stopTimeTracking() {
+            if (sessionStartTime) {
+                updateTimeSpent();
+                sessionStartTime = null;
+                if (timeTrackingInterval) {
+                    clearInterval(timeTrackingInterval);
+                    timeTrackingInterval = null;
+                }
+            }
+        }
+
+        // تحديث الوقت المستغرق
+        function updateTimeSpent() {
+            if (sessionStartTime) {
+                const currentTime = Date.now();
+                const timeDiff = Math.floor((currentTime - sessionStartTime) / 60000);
+                totalTimeSpent += timeDiff;
+                sessionStartTime = currentTime;
+                saveProgress();
+                updateStats();
+            }
+        }
+
+        // نسخ المثال
+        function copyExample(button) {
+            const codeContent = button.closest('.code-container').querySelector('.code-display').textContent;
+            navigator.clipboard.writeText(codeContent).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<span>✅</span> <span data-en="Copied" data-ar="تم النسخ">Copied</span>';
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+
+        // تشغيل المثال
+        function runExample(button) {
+            const codeContent = button.closest('.code-container').querySelector('.code-display').textContent;
+            const outputArea = button.closest('.code-container').querySelector('.code-output');
+            const exampleCard = button.closest('.example-card');
+            const exampleId = exampleCard.id;
+
+            outputArea.classList.add('output-show');
+            outputArea.innerHTML = '<div style="color: #60a5fa;">⚡ Running...</div>';
+            
+            // محاكاة تشغيل الكود
+            setTimeout(() => {
+                const output = simulatePythonExecution(codeContent);
+                outputArea.innerHTML = `<div style="color: #86efac;"><strong>Output:</strong></div><pre>${output}</pre>`;
+                
+                // تتبع المثال كمكتمل
+                markExampleCompleted(exampleId);
+                
+            }, 1000);
+        }
+
+        // شرح المثال
+        function explainExample(button, concept) {
+            const outputArea = button.closest('.code-container').querySelector('.code-output');
+            
+            outputArea.classList.add('output-show');
+            
+            const explanations = {
+                'variables': `
+                    <div style="color: #f59e0b;">
+                        <strong>💡 Understanding Variables:</strong>
+                    </div>
+                    <div style="margin: 0.5rem 0; line-height: 1.6;">
+                        <strong>What are Variables?</strong><br>
+                        Variables are like containers that store data in memory. Each variable has a name and a value.<br><br>
+                        
+                        <strong>Variable Types:</strong><br>
+                        • Strings (text) - "Hello"<br>
+                        • Integers (whole numbers) - 25<br>
+                        • Floats (decimal numbers) - 175.5<br>
+                        • Booleans (True/False) - True<br><br>
+                        
+                        <strong>Why use variables?</strong><br>
+                        • Store and reuse data<br>
+                        • Make code readable<br>
+                        • Perform calculations<br>
+                        • Track program state
+                    </div>
+                `,
+                'operators': `
+                    <div style="color: #f59e0b;">
+                        <strong>💡 Understanding Operators:</strong>
+                    </div>
+                    <div style="margin: 0.5rem 0; line-height: 1.6;">
+                        <strong>Arithmetic Operators:</strong><br>
+                        • + Addition (5 + 3 = 8)<br>
+                        • - Subtraction (5 - 3 = 2)<br>
+                        • * Multiplication (5 * 3 = 15)<br>
+                        • / Division (5 / 3 = 1.666)<br><br>
+                        
+                        <strong>Input Function:</strong><br>
+                        • input() gets user input as text<br>
+                        • Convert to numbers using int() or float()<br><br>
+                        
+                        <strong>f-strings:</strong><br>
+                        • Modern way to format strings<br>
+                        • Example: f"Result: {variable}"<br>
+                        • Makes code cleaner and more readable
+                    </div>
+                `,
+                'conditions': `
+                    <div style="color: #f59e0b;">
+                        <strong>💡 Understanding Conditions:</strong>
+                    </div>
+                    <div style="margin: 0.5rem 0; line-height: 1.6;">
+                        <strong>If/Else Statements:</strong><br>
+                        • Make decisions in your code<br>
+                        • Execute different code based on conditions<br>
+                        • elif allows multiple conditions<br><br>
+                        
+                        <strong>Comparison Operators:</strong><br>
+                        • > Greater than<br>
+                        • < Less than<br>
+                        • >= Greater than or equal<br>
+                        • <= Less than or equal<br>
+                        • == Equal to<br>
+                        • != Not equal to<br><br>
+                        
+                        <strong>Functions:</strong><br>
+                        • Reusable blocks of code<br>
+                        • Can return values<br>
+                        • Make code organized and modular
+                    </div>
+                `,
+                'loops': `
+                    <div style="color: #f59e0b;">
+                        <strong>💡 Understanding Loops:</strong>
+                    </div>
+                    <div style="margin: 0.5rem 0; line-height: 1.6;">
+                        <strong>For Loops:</strong><br>
+                        • Repeat code a specific number of times<br>
+                        • range(1, 13) creates numbers 1-12<br>
+                        • Perfect for counting and iterations<br><br>
+                        
+                        <strong>Range Function:</strong><br>
+                        • range(stop) - 0 to stop-1<br>
+                        • range(start, stop) - start to stop-1<br>
+                        • range(start, stop, step) - with step size<br><br>
+                        
+                        <strong>String Operations:</strong><br>
+                        • "*" * 30 creates a line of 30 asterisks<br>
+                        • Useful for formatting output<br>
+                        • Makes displays more readable
+                    </div>
+                `,
+                'functions': `
+                    <div style="color: #f59e0b;">
+                        <strong>💡 Understanding Functions:</strong>
+                    </div>
+                    <div style="margin: 0.5rem 0; line-height: 1.6;">
+                        <strong>Function Definition:</strong><br>
+                        • def keyword creates functions<br>
+                        • Functions are reusable code blocks<br>
+                        • Can accept parameters (inputs)<br>
+                        • Can return values (outputs)<br><br>
+                        
+                        <strong>*args Parameter:</strong><br>
+                        • Accepts variable number of arguments<br>
+                        • Useful when number of inputs is unknown<br>
+                        • Accessed as a tuple inside function<br><br>
+                        
+                        <strong>Return Values:</strong><br>
+                        • Functions can return results<br>
+                        • return statement sends data back<br>
+                        • Can return multiple values as tuple
+                    </div>
+                `,
+                'projects': `
+                    <div style="color: #f59e0b;">
+                        <strong>💡 Understanding Projects:</strong>
+                    </div>
+                    <div style="margin: 0.5rem 0; line-height: 1.6;">
+                        <strong>Game Development Concepts:</strong><br>
+                        • Random number generation<br>
+                        • User input handling<br>
+                        • Game state management<br>
+                        • Win/lose conditions<br><br>
+                        
+                        <strong>Error Handling:</strong><br>
+                        • try/except blocks catch errors<br>
+                        • Prevents program crashes<br>
+                        • Provides user-friendly messages<br><br>
+                        
+                        <strong>While Loops:</strong><br>
+                        • Repeat until condition is false<br>
+                        • Perfect for games and menus<br>
+                        • Must have exit condition to avoid infinite loops
+                    </div>
+                `
+            };
+
+            outputArea.innerHTML = explanations[concept] || '<div>Explanation not available</div>';
+        }
+
+        // تتبع إكمال المثال
+        function markExampleCompleted(exampleId) {
+            if (!completedExamples.has(exampleId)) {
+                completedExamples.add(exampleId);
+                saveProgress();
+                updateStats();
+                showCompletionNotification(exampleId);
+                updateExamplesProgress();
+            }
+        }
+
+        // إشعار الإكمال
+        function showCompletionNotification(exampleId) {
+            const exampleCard = document.getElementById(exampleId);
+            const exampleTitle = exampleCard.querySelector('.example-title').textContent;
+            
+            // إضافة بادجة الإكمال
+            exampleCard.classList.add('completed');
+            if (!exampleCard.querySelector('.completion-badge')) {
+                const badge = document.createElement('div');
+                badge.className = 'completion-badge';
+                badge.innerHTML = '✅ <span data-en="Completed" data-ar="مكتمل">Completed</span>';
+                exampleCard.querySelector('.example-header').appendChild(badge);
+            }
+            
+            // إشعار عائم
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.5s ease-out;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span>✅</span>
+                    <div>
+                        <strong data-en="Example Completed!" data-ar="تم إكمال المثال!">Example Completed!</strong><br>
+                        ${exampleTitle}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease-in';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const total = document.querySelectorAll('.example-card').length;
+            const completed = completedExamples.size;
+            const successRate = Math.min(100, Math.round((completed / total) * 100));
+            
+            document.getElementById('completedExamples').textContent = completed;
+            document.getElementById('successRate').textContent = successRate + '%';
+            document.getElementById('timeSpent').textContent = totalTimeSpent;
+        }
+
+        // حفظ التقدم
+        function saveProgress() {
+            localStorage.setItem('completedExamples', JSON.stringify([...completedExamples]));
+            localStorage.setItem('totalTimeSpent', totalTimeSpent.toString());
+            updateExamplesProgress();
+        }
+
+        // تحديث بروجريس الأمثلة للصفحة الرئيسية
+        function updateExamplesProgress() {
+            const totalExamples = document.querySelectorAll('.example-card').length;
+            const completedCount = completedExamples.size;
+            const completionPercentage = Math.round((completedCount / totalExamples) * 100);
+            
+            localStorage.setItem('examplesProgress', JSON.stringify({
+                completed: completedCount,
+                total: totalExamples,
+                percentage: completionPercentage
+            }));
+        }
+
+        // إعادة التعلم
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This will clear all your completed examples and learning time.')) {
+                completedExamples.clear();
+                totalTimeSpent = 0;
+                
+                localStorage.removeItem('completedExamples');
+                localStorage.removeItem('totalTimeSpent');
+                localStorage.removeItem('examplesProgress');
+                
+                // إعادة تعيين الواجهة
+                document.querySelectorAll('.example-card').forEach(card => {
+                    card.classList.remove('completed');
+                    const badge = card.querySelector('.completion-badge');
+                    if (badge) badge.remove();
+                });
+                
+                document.querySelectorAll('.code-output').forEach(output => {
+                    output.classList.remove('output-show');
+                    output.innerHTML = '';
+                });
+                
+                updateStats();
+                alert('✅ Progress reset successfully! You can start over.');
+            }
+        }
+
+        // تحميل التقدم المحفوظ
+        function loadProgress() {
+            const savedExamples = localStorage.getItem('completedExamples');
+            const savedTime = localStorage.getItem('totalTimeSpent');
+            
+            if (savedExamples) {
+                completedExamples = new Set(JSON.parse(savedExamples));
+                
+                // تحديث واجهة الأمثلة المكتملة
+                completedExamples.forEach(exampleId => {
+                    const exampleCard = document.getElementById(exampleId);
+                    if (exampleCard) {
+                        exampleCard.classList.add('completed');
+                        if (!exampleCard.querySelector('.completion-badge')) {
+                            const badge = document.createElement('div');
+                            badge.className = 'completion-badge';
+                            badge.innerHTML = '✅ <span data-en="Completed" data-ar="مكتمل">Completed</span>';
+                            exampleCard.querySelector('.example-header').appendChild(badge);
+                        }
+                    }
+                });
+            }
+            
+            if (savedTime) {
+                totalTimeSpent = parseInt(savedTime);
+            }
+            
+            updateStats();
+        }
+
+        // Functions Management
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                filterExamples(category);
+            });
+        });
+
+        // Search examples
+        document.getElementById('searchExamples').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filterExamples('all', searchTerm);
+        });
+
+        function filterExamples(category, searchTerm = '') {
+            const examples = document.querySelectorAll('.example-card');
+            
+            examples.forEach(example => {
+                const exampleCategory = example.dataset.category;
+                const title = example.querySelector('.example-title').textContent.toLowerCase();
+                const code = example.querySelector('.code-display').textContent.toLowerCase();
+                
+                const matchesCategory = category === 'all' || exampleCategory === category;
+                const matchesSearch = !searchTerm || title.includes(searchTerm) || code.includes(searchTerm);
+                
+                example.style.display = matchesCategory && matchesSearch ? 'block' : 'none';
+            });
+        }
+
+        function simulatePythonExecution(code) {
+            let output = '';
+            const lines = code.split('\n');
+            
+            for (let line of lines) {
+                line = line.trim();
+                
+                // Handle print statements
+                if (line.includes('print(')) {
+                    const content = line.match(/print\(([^)]+)\)/);
+                    if (content) {
+                        let printed = content[1];
+                        
+                        // Remove surrounding quotes and handle f-strings
+                        if ((printed.startsWith('"') && printed.endsWith('"')) || 
+                            (printed.startsWith("'") && printed.endsWith("'"))) {
+                            printed = printed.slice(1, -1);
+                        }
+                        
+                        // Handle f-strings more accurately
+                        if (printed.includes('{') && printed.includes('}')) {
+                            printed = printed.replace(/\{([^}]+)\}/g, (match, expr) => {
+                                try {
+                                    // Handle simple expressions
+                                    const trimmedExpr = expr.trim();
+                                    if (trimmedExpr === 'addition') return '11.0';
+                                    if (trimmedExpr === 'subtraction') return '-1.0';
+                                    if (trimmedExpr === 'multiplication') return '30.0';
+                                    if (trimmedExpr === 'division') return '0.6';
+                                    if (trimmedExpr === 'secret_number') return '42';
+                                    if (trimmedExpr === 'attempts') return '3';
+                                    return eval(expr.trim());
+                                } catch {
+                                    return expr;
+                                }
+                            });
+                        }
+                        
+                        output += printed + '\n';
+                    }
+                }
+                
+                // Handle input simulation for calculator
+                if (line.includes('input(') && line.includes('first number')) {
+                    output += 'Enter first number: 5\n';
+                }
+                if (line.includes('input(') && line.includes('second number')) {
+                    output += 'Enter second number: 6\n';
+                }
+                
+                // Handle input simulation for grading system
+                if (line.includes('input(') && line.includes('student score')) {
+                    output += 'Enter student score: 85\n';
+                }
+                
+                // Handle input simulation for multiplication table
+                if (line.includes('input(') && line.includes('Choose option')) {
+                    output += 'Choose option (1 or 2): 1\n';
+                }
+                if (line.includes('input(') && line.includes('Enter number')) {
+                    output += 'Enter number: 5\n';
+                }
+                
+                // Handle input simulation for number guessing game
+                if (line.includes('input(') && line.includes('guess')) {
+                    output += 'Attempt 1: Enter your guess: 50\n';
+                    output += 'The number is higher!\n';
+                    output += 'Attempts remaining: 6\n';
+                    output += '\nAttempt 2: Enter your guess: 75\n';
+                    output += 'The number is lower!\n';
+                    output += 'Attempts remaining: 5\n';
+                    output += '\nAttempt 3: Enter your guess: 42\n';
+                    output += 'Congratulations! You guessed 42 in 3 attempts\n';
+                }
+            }
+            
+            // Add specific outputs for each example
+            if (code.includes('name = "John"')) {
+                output = `Student Information:
+Name: John
+Age: 25
+Height: 175.5
+Is Student: True
+Age after 5 years: 30`;
+            } else if (code.includes('Welcome to the Calculator')) {
+                output = `Welcome to the Calculator!
+Enter first number: 5
+Enter second number: 6
+
+Calculation Results:
+5.0 + 6.0 = 11.0
+5.0 - 6.0 = -1.0
+5.0 × 6.0 = 30.0
+5.0 ÷ 6.0 = 0.8333333333333334`;
+            } else if (code.includes('Student Grading System')) {
+                output = `Student Grading System
+Enter student score: 85
+
+Student Result:
+Score: 85.0
+Grade: Very Good
+Letter: B
+Well done, keep progressing!`;
+            } else if (code.includes('Multiplication Table Generator')) {
+                output = `Multiplication Table Generator
+1. Print table for specific number
+2. Print tables from 1 to 5
+Choose option (1 or 2): 1
+Enter number: 5
+Multiplication Table of 5
+------------------------------
+5 × 1 = 5
+5 × 2 = 10
+5 × 3 = 15
+5 × 4 = 20
+5 × 5 = 25
+5 × 6 = 30
+5 × 7 = 35
+5 × 8 = 40
+5 × 9 = 45
+5 × 10 = 50
+5 × 11 = 55
+5 × 12 = 60`;
+            } else if (code.includes('Geometry Calculations Library')) {
+                output = `Geometry Calculations Library
+Area of square (side 5): 25
+Area of rectangle (6x4): 24
+Area of circle (radius 3): 28.27
+Perimeter of square (side 5): 20`;
+            } else if (code.includes('Number Guessing Game')) {
+                output = `Number Guessing Game!
+Guess the number between 1 and 100
+You have 7 attempts
+
+Attempt 1: Enter your guess: 50
+The number is higher!
+Attempts remaining: 6
+
+Attempt 2: Enter your guess: 75
+The number is lower!
+Attempts remaining: 5
+
+Attempt 3: Enter your guess: 42
+Congratulations! You guessed 42 in 3 attempts`;
+            }
+            
+            return output || '✅ Code executed successfully';
+        }
+
+        // Theme and Language Management
+        function initializeApp() {
+            const savedTheme = localStorage.getItem('theme') || 'dark-mode';
+            document.body.className = savedTheme;
+            updateThemeButton(savedTheme);
+            
+            const savedLanguage = localStorage.getItem('language') || 'en';
+            applyLanguage(savedLanguage);
+            updateLanguageButton(savedLanguage);
+            
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.body.className;
+            const newTheme = currentTheme === 'dark-mode' ? 'light-mode' : 'dark-mode';
+            
+            document.body.className = newTheme;
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        }
+
+        function updateThemeButton(theme) {
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) {
+                themeBtn.textContent = theme === 'dark-mode' ? '🌙' : '☀️';
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'en';
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            
+            applyLanguage(newLang);
+            localStorage.setItem('language', newLang);
+            updateLanguageButton(newLang);
+        }
+
+        function applyLanguage(language) {
+            document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = language;
+            
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (language === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                } else {
+                    element.textContent = element.getAttribute('data-ar') || element.getAttribute('data-en');
+                }
+            });
+
+            document.querySelectorAll('[data-en-placeholder]').forEach(element => {
+                if (language === 'en') {
+                    element.placeholder = element.getAttribute('data-en-placeholder');
+                } else {
+                    element.placeholder = element.getAttribute('data-ar-placeholder') || element.getAttribute('data-en-placeholder');
+                }
+            });
+        }
+
+        function updateLanguageButton(language) {
+            const langBtn = document.getElementById('languageToggle');
+            if (langBtn) {
+                langBtn.textContent = language === 'en' ? 'ع' : 'En';
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            initializeApp();
+            startTimeTracking();
+        });
+
+        // تتبع الوقت عند ترك/عودة الصفحة
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                stopTimeTracking();
+            } else {
+                startTimeTracking();
+            }
+        });
+
+        // حفظ البيانات عند إغلاق الصفحة
+        window.addEventListener('beforeunload', function() {
+            stopTimeTracking();
+            saveProgress();
+        });
+    </script>
+</body>
+</html>

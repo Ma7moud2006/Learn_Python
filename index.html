@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnPython - Your Programming Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/skulpt.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/skulpt-stdlib.js"></script>
+    <style>
+        /* Vision & Mission Styles */
+        .vision-section {
+            padding: 4rem 0;
+            background: var(--background-color);
+        }
+
+        .vision-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .vision-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .vision-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .vision-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .vision-item p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Developer Section Styles */
+        .developer-section {
+            padding: 4rem 0;
+            background: var(--surface-color);
+        }
+
+        .developer-profile {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .developer-avatar {
+            flex-shrink: 0;
+        }
+
+        .avatar-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255,255,255,0.1);
+        }
+
+        .developer-info {
+            flex: 1;
+        }
+
+        .developer-info h4 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .developer-details {
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .developer-interests h5 {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .interests-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .interest-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .interest-tag:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Contact Info Styles */
+        .contact-section {
+            padding: 3rem 0;
+            background: var(--surface-color);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: var(--background-color);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            font-weight: 600;
+            text-align: left;
+            flex: 1;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: var(--background-color);
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Progress Section Enhancements */
+        .progress-refresh {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 1rem;
+            transition: all 0.3s;
+        }
+
+        .progress-refresh:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* أنيميشن البروجريس */
+        .progress-fill {
+            transition: width 0.5s ease-in-out;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* تأثير عند التحديث */
+        .progress-updated {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .vision-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .developer-profile {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 0.3rem;
+                text-align: center;
+            }
+            
+            .interests-tags {
+                justify-content: center;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+
+            .contact-text {
+                text-align: center;
+            }
+
+            .contact-title {
+                font-size: 1.8rem;
+            }
+
+            .contact-info {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Progress Stats Layout */
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .stat-item:first-child {
+            text-align: left;
+            margin-right: auto;
+        }
+
+        .stat-item:last-child {
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+
+        .example-card {
+    background: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.example-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    background: rgba(59, 130, 246, 0.1);
+}
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Settings Bar -->
+    <div class="settings-bar">
+        <button id="themeToggle" class="theme-btn">🌙</button>
+        <button id="languageToggle" class="lang-btn">ع</button>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="python-logo">🐍</span>
+                LearnPython
+            </h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+                <a href="lessons.html" class="nav-link" data-en="Lessons" data-ar="الدروس">Lessons</a>
+                <a href="examples.html" class="nav-link" data-en="Examples" data-ar="الأمثلة">Examples</a>
+                <a href="quiz.html" class="nav-link" data-en="Quizzes" data-ar="الاختبارات">Quizzes</a>
+                <a href="compiler.html"><button class="nav-link compiler-btn" data-en="Compiler" data-ar="كومبايلر" >🐍 Compiler</button></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title" data-en="Start Your Programming Journey" data-ar="ابدأ رحلتك في البرمجة">
+                    Start Your Programming Journey
+                </h2>
+                <p class="hero-desc" data-en="Learn Python through interactive lessons, practical examples, and fun quizzes" 
+                   data-ar="تعلم لغة Python من خلال دروس تفاعلية، أمثلة عملية، واختبارات مسلية">
+                    Learn Python through interactive lessons, practical examples, and fun quizzes
+                </p>
+                <div class="hero-buttons">
+                    <a href="lessons.html" class="btn primary-btn" data-en="Start Learning" data-ar="ابدأ التعلم">
+                        Start Learning
+                    </a>
+                    <a href="#features" class="btn secondary-btn" data-en="Explore Features" data-ar="استكشف المميزات">
+                        Explore Features
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-window glass-effect">
+                    <div class="window-header">
+                        <div class="window-controls">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="window-title">python_code.py</span>
+                    </div>
+                    <div class="code-content">
+                        <code>print("Hello, World!")</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h3 class="section-title" data-en="Why Learn Python?" data-ar="لماذا تتعلم Python؟">
+                Why Learn Python?
+            </h3>
+            <div class="features-grid">
+                <div class="feature-card glass-effect">
+                    <div class="feature-icon">📚</div>
+                    <h4 data-en="Interactive Lessons" data-ar="دروس تفاعلية">Interactive Lessons</h4>
+                    <p data-en="Step-by-step learning with live code editor" 
+                       data-ar="تعلم خطوة بخطوة مع محرر كود مباشر">
+                        Step-by-step learning with live code editor
+                    </p>
+                </div>
+                <div class="feature-card glass-effect">
+                    <div class="feature-icon">💡</div>
+                    <h4 data-en="Practical Examples" data-ar="أمثلة عملية">Practical Examples</h4>
+                    <p data-en="Real-world examples with runnable code" 
+                       data-ar="أمثلة من الحياة الواقعية مع كود قابل للتشغيل">
+                        Real-world examples with runnable code
+                    </p>
+                </div>
+                <div class="feature-card glass-effect">
+                    <div class="feature-icon">🧩</div>
+                    <h4 data-en="Fun Quizzes" data-ar="اختبارات مسلية">Fun Quizzes</h4>
+                    <p data-en="Interactive quizzes with instant feedback" 
+                       data-ar="اختبارات تفاعلية مع تقييم فوري">
+                        Interactive quizzes with instant feedback
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 class="section-title" data-en="Your Learning Progress" data-ar="تقدمك في التعلم">
+                    Your Learning Progress
+                </h3>
+                <button class="progress-refresh" onclick="loadProgressFromAllPages()" title="Refresh Progress">
+                    🔄
+                </button>
+            </div>
+            <div class="progress-dashboard glass-effect">
+                <div class="progress-header">
+                    <h4 data-en="Course Completion" data-ar="إنجاز الكورس">Course Completion</h4>
+                    <span class="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span class="stat-label" data-en="Lessons" data-ar="الدروس">Lessons</span>
+                        <span class="stat-value">0/5</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label" data-en="Examples" data-ar="الأمثلة">Examples</span>
+                        <span class="stat-value">0/6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="vision-section">
+        <div class="container">
+            <h3 class="section-title" data-en="Our Vision & Mission" data-ar="رؤيتنا ورسالتنا">
+                Our Vision & Mission
+            </h3>
+            <div class="vision-content glass-effect">
+                <div class="vision-item">
+                    <div class="vision-icon">🎯</div>
+                    <h4 data-en="Vision" data-ar="رؤيتنا">Vision</h4>
+                    <p data-en="To become the leading platform for programming education in the Middle East, empowering the next generation of Arab developers and innovators"
+                       data-ar="أن نكون المنصة الرائدة في تعليم البرمجة في الشرق الأوسط، تمكين الجيل القادم من المطورين والمبتكرين العرب">
+                        To become the leading platform for programming education in the Middle East, empowering the next generation of Arab developers and innovators
+                    </p>
+                </div>
+                <div class="vision-item">
+                    <div class="vision-icon">🚀</div>
+                    <h4 data-en="Mission" data-ar="رسالتنا">Mission</h4>
+                    <p data-en="Making programming education accessible, interactive, and enjoyable for Arabic speakers through practical projects, real-world examples, and personalized learning paths"
+                       data-ar="جعل تعليم البرمجة في متناول الناطقين بالعربية من خلال مشاريع عملية، أمثلة واقعية، ومسارات تعلم مخصصة">
+                        Making programming education accessible, interactive, and enjoyable for Arabic speakers through practical projects, real-world examples, and personalized learning paths
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section class="developer-section">
+        <div class="container">
+            <h3 class="section-title" data-en="About the Developer" data-ar="عن المطور">
+                About the Developer
+            </h3>
+            <div class="developer-profile glass-effect">
+                <div class="developer-avatar">
+                    <div class="avatar-icon">👨‍💻</div>
+                </div>
+                <div class="developer-info">
+                    <h4 data-en="Mahmoud Hassan Mahmoud" data-ar="محمود حسن محمود">
+                        Mahmoud Hassan Mahmoud
+                    </h4>
+                    <div class="developer-details">
+                        <div class="detail-item">
+                            <span class="detail-label" data-en="Student ID" data-ar="الرقم الجامعي">Student ID:</span>
+                            <span class="detail-value">23512387</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label" data-en="Experience" data-ar="الخبرة">Experience:</span>
+                            <span class="detail-value" data-en="3 years" data-ar="3 سنوات">3 years</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label" data-en="Career Field" data-ar="المجال المهني">Career Field:</span>
+                            <span class="detail-value" data-en="Cyber Security" data-ar="الأمن السيبراني">Cyber Security</span>
+                        </div>
+                    </div>
+                    <div class="developer-interests">
+                        <h5 data-en="Areas of Interest" data-ar="مجالات الاهتمام">Areas of Interest</h5>
+                        <div class="interests-tags">
+                            <span class="interest-tag" data-en="Cybersecurity" data-ar="الأمن السيبراني">Cybersecurity</span>
+                            <span class="interest-tag" data-en="SOC Analyst" data-ar="محلل أمن العمليات">SOC Analyst</span>
+                            <span class="interest-tag" data-en="Web Development" data-ar="تطوير الويب">Web Development</span>
+                            <span class="interest-tag" data-en="Python Programming" data-ar="برمجة بايثون">Python Programming</span>
+                            <span class="interest-tag" data-en="Networking" data-ar="الشبكات">Networking</span>
+                            <span class="interest-tag" data-en="Linux Systems" data-ar="أنظمة لينكس">Linux Systems</span>
+                            <span class="interest-tag" data-en="Digital Forensics" data-ar="الطب الرقمي">Digital Forensics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <h2 class="contact-title" data-en="Contact Information" data-ar="معلومات الاتصال">
+                    Contact Information
+                </h2>
+                <div class="contact-info glass-effect">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span class="contact-text">mahmoud48440@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span class="contact-text">01030552768</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span class="contact-text" data-en="Arab Open University" data-ar="الجامعة العربية المفتوحة">Arab Open University</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text" data-en="© 2025 LearnPython. All rights reserved." data-ar="© 2024 LearnPython. جميع الحقوق محفوظة.">
+                    © 2025 LearnPython. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // نظام البروجريس المتكامل - النسخة المحسنة (بدون Quizzes)
+        function loadProgressFromAllPages() {
+            // جلب البيانات من Lessons و Examples فقط
+            const lessonsProgress = JSON.parse(localStorage.getItem('courseProgress') || '{"completed":0,"total":5,"percentage":0}');
+            const examplesProgress = JSON.parse(localStorage.getItem('examplesProgress') || '{"completed":0,"total":6,"percentage":0}');
+            
+            // تحديث الإحصائيات
+            const statValues = document.querySelectorAll('.stat-value');
+            if (statValues[0]) {
+                statValues[0].textContent = `${lessonsProgress.completed}/${lessonsProgress.total}`;
+            }
+            if (statValues[1]) {
+                statValues[1].textContent = `${examplesProgress.completed}/${examplesProgress.total}`;
+            }
+            
+            // حساب المتوسط العام (فقط Lessons و Examples)
+            const totalCompleted = lessonsProgress.completed + examplesProgress.completed;
+            const totalItems = lessonsProgress.total + examplesProgress.total;
+            const overallPercentage = Math.round((totalCompleted / totalItems) * 100);
+            
+            // تحديث شريط التقدم
+            const progressFill = document.querySelector('.progress-fill');
+            const progressPercent = document.querySelector('.progress-percent');
+            
+            if (progressFill && progressPercent) {
+                progressFill.style.width = `${overallPercentage}%`;
+                progressPercent.textContent = `${overallPercentage}%`;
+                
+                // إضافة أنيميشن للتحديث
+                progressFill.classList.add('progress-updated');
+                setTimeout(() => {
+                    progressFill.classList.remove('progress-updated');
+                }, 600);
+            }
+            
+            // حفظ البروجريس العام
+            localStorage.setItem('overallProgress', JSON.stringify({
+                lessons: lessonsProgress,
+                examples: examplesProgress,
+                overall: overallPercentage
+            }));
+            
+            console.log('🔄 Progress Updated:', {
+                lessons: lessonsProgress.completed,
+                examples: examplesProgress.completed,
+                overall: overallPercentage + '%'
+            });
+        }
+
+        // نظام الاستماع للتحديثات من الصفحات الأخرى
+        function setupProgressListener() {
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'progressUpdated') {
+                    console.log('📢 Progress update detected from another page');
+                    loadProgressFromAllPages();
+                }
+            });
+            
+            // تحديث تلقائي كل 3 ثواني
+            setInterval(loadProgressFromAllPages, 3000);
+        }
+
+        // تهيئة بيانات Examples إذا لم تكن موجودة
+        function initializeExamplesProgress() {
+            if (!localStorage.getItem('examplesProgress')) {
+                localStorage.setItem('examplesProgress', JSON.stringify({
+                    completed: 0,
+                    total: 6,
+                    percentage: 0
+                }));
+            }
+        }
+
+        // Theme and Language Management
+        function initializeApp() {
+            // Initialize theme
+            const savedTheme = localStorage.getItem('theme') || 'dark-mode';
+            document.body.className = savedTheme;
+            updateThemeButton(savedTheme);
+            
+            // Initialize language
+            const savedLanguage = localStorage.getItem('language') || 'en';
+            applyLanguage(savedLanguage);
+            updateLanguageButton(savedLanguage);
+            
+            // Add event listeners
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
+            
+            // Initialize examples progress
+            initializeExamplesProgress();
+            
+            // Load progress and setup listener
+            loadProgressFromAllPages();
+            setupProgressListener();
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.body.className;
+            const newTheme = currentTheme === 'dark-mode' ? 'light-mode' : 'dark-mode';
+            
+            document.body.className = newTheme;
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        }
+
+        function updateThemeButton(theme) {
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) {
+                themeBtn.textContent = theme === 'dark-mode' ? '🌙' : '☀️';
+            }
+        }
+
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('language') || 'en';
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            
+            applyLanguage(newLang);
+            localStorage.setItem('language', newLang);
+            updateLanguageButton(newLang);
+        }
+
+        function applyLanguage(language) {
+            // Change page direction and language
+            document.body.dir = language === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = language;
+            
+            // Update all elements with data attributes EXCEPT code blocks
+            document.querySelectorAll('[data-en]').forEach(element => {
+                // Skip if element is inside code content
+                if (element.closest('.code-content') || element.tagName === 'CODE') {
+                    return;
+                }
+                
+                const englishText = element.getAttribute('data-en');
+                const arabicText = element.getAttribute('data-ar') || englishText;
+                
+                if (language === 'ar') {
+                    element.textContent = arabicText;
+                } else {
+                    element.textContent = englishText;
+                }
+            });
+        }
+
+        function updateLanguageButton(language) {
+            const langBtn = document.getElementById('languageToggle');
+            if (langBtn) {
+                langBtn.textContent = language === 'en' ? 'ع' : 'En';
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+
+
+
+            function loadExample(type) {
+        const examples = {
+            calculator: `# 🧮 Simple Calculator
+    def add(a, b):
+        return a + b
+
+    def subtract(a, b):
+        return a - b
+
+    def multiply(a, b):
+        return a * b
+
+    def divide(a, b):
+        if b != 0:
+            return a / b
+        else:
+            return "Cannot divide by zero!"
+
+    print("🧮 Simple Calculator")
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    print(f"Addition: {add(num1, num2)}")
+    print(f"Subtraction: {subtract(num1, num2)}")
+    print(f"Multiplication: {multiply(num1, num2)}")
+    print(f"Division: {divide(num1, num2)}")`,
+
+            games: `# 🎮 Number Guessing Game
+    import random
+
+    number = random.randint(1, 50)
+    attempts = 0
+
+    print("🎮 Guess the number between 1 and 50!")
+
+    while True:
+        try:
+            guess = int(input("Your guess: "))
+            attempts += 1
+            
+            if guess < number:
+                print("🔺 Higher!")
+            elif guess > number:
+                print("🔻 Lower!")
+            else:
+                print(f"🎉 Correct! The number is {number}")
+                print(f"Attempts: {attempts}")
+                break
+        except:
+            print("❌ Please enter a valid number!")`,
+
+            patterns: `# 🔺 Star Patterns
+    print("🔺 Triangle Stars:")
+    for i in range(1, 6):
+        print('⭐' * i)
+
+    print("\\\\n🟦 Rectangle Stars:")
+    for i in range(4):
+        print('⭐' * 8)
+
+    print("\\\\n🔷 Diamond Stars:")
+    for i in range(1, 6):
+        print(' ' * (5 - i) + '⭐' * (2 * i - 1))`,
+
+            converter: `# 🔄 Unit Converter
+    def celsius_to_fahrenheit(c):
+        return (c * 9/5) + 32
+
+    def meters_to_feet(m):
+        return m * 3.28084
+
+    def kg_to_pounds(kg):
+        return kg * 2.20462
+
+    print("🔄 Unit Converter")
+    print("1 🌡️ Celsius to Fahrenheit")
+    print("2 📏 Meters to Feet") 
+    print("3 ⚖️ Kilograms to Pounds")
+
+    choice = input("Choose conversion (1-3): ")
+
+    if choice == '1':
+        c = float(input("Temperature in Celsius: "))
+        print(f"{c}°C = {celsius_to_fahrenheit(c):.1f}°F")
+    elif choice == '2':
+        m = float(input("Length in meters: "))
+        print(f"{m}m = {meters_to_feet(m):.2f}ft")
+    elif choice == '3':
+        kg = float(input("Weight in kilograms: "))
+        print(f"{kg}kg = {kg_to_pounds(kg):.2f}lb")`
+        };
+        
+        if (examples[type]) {
+            document.getElementById('pythonCode').value = examples[type];
+            updateStats();
+            
+            // رسالة تأكيد
+            const messages = {
+                calculator: '🧮 Calculator example loaded!',
+                games: '🎮 Number game example loaded!', 
+                patterns: '🔺 Star patterns example loaded!',
+                converter: '🔄 Unit converter example loaded!'
+            };
+            
+            showOutput(messages[type], 'success');
+        }
+    }
+
+
+    function insertExample() {
+    const examples = [
+        `# 🧮 Advanced Calculator
+def calculator():
+    while True:
+        print("🧮 Advanced Calculator")
+        print("1 ➕ Addition")
+        print("2 ➖ Subtraction") 
+        print("3 ✖️ Multiplication")
+        print("4 ➗ Division")
+        print("5 🚪 Exit")
+        
+        choice = input("Choose operation (1-5): ")
+        
+        if choice == '5':
+            print("Thanks for using the calculator! 👋")
+            break
+            
+        if choice in ['1', '2', '3', '4']:
+            try:
+                num1 = float(input("First number: "))
+                num2 = float(input("Second number: "))
+                
+                if choice == '1':
+                    result = num1 + num2
+                    print(f"✅ Result: {num1} + {num2} = {result}")
+                elif choice == '2':
+                    result = num1 - num2
+                    print(f"✅ Result: {num1} - {num2} = {result}")
+                elif choice == '3':
+                    result = num1 * num2
+                    print(f"✅ Result: {num1} × {num2} = {result}")
+                elif choice == '4':
+                    if num2 != 0:
+                        result = num1 / num2
+                        print(f"✅ Result: {num1} ÷ {num2} = {result}")
+                    else:
+                        print("❌ Cannot divide by zero!")
+            except:
+                print("❌ Please enter valid numbers!")
+
+calculator()`,
+
+        `# 🎮 Number Guessing Game
+import random
+
+def guess_number():
+    number = random.randint(1, 100)
+    attempts = 0
+    
+    print("🎮 Number Guessing Game!")
+    print("Guess the number between 1 and 100")
+    
+    while True:
+        try:
+            guess = int(input("Enter your guess: "))
+            attempts += 1
+            
+            if guess < number:
+                print("📈 Higher!")
+            elif guess > number:
+                print("📉 Lower!")
+            else:
+                print(f"🎉 Congratulations! You guessed it in {attempts} attempts")
+                break
+        except:
+            print("❌ Please enter a valid number!")
+
+guess_number()`,
+
+        `# 🔺 Star Patterns
+def print_patterns():
+    print("🔺 Various Star Patterns")
+    
+    # Triangle
+    print("🔺 Triangle:")
+    for i in range(1, 6):
+        print('⭐' * i)
+    
+    # Pyramid
+    print("🏔️ Pyramid:")
+    for i in range(1, 6):
+        spaces = ' ' * (5 - i)
+        stars = '⭐' * (2 * i - 1)
+        print(spaces + stars)
+    
+    # Square
+    print("🟦 Square:")
+    for i in range(5):
+        print('⭐' * 5)
+
+print_patterns()`
+    ];
+    
+    const randomExample = examples[Math.floor(Math.random() * examples.length)];
+    document.getElementById('pythonCode').value = randomExample;
+    updateStats();
+    showOutput('💡 Random example inserted!', 'success');
+}
+
+    </script>
+</body>
+</html>
